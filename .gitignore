@@ -1,0 +1,7 @@
+.venv/
+dist/
+_output/
+.jupyterlite.doit.db
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Primer · UNAM 2027</title>
+  <meta name="description" content="A free, hands-on Python course with Jupyter notebooks that run in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e11b22'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EPy%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button class="icon-btn" id="toggle-nav" aria-label="Show or hide the topics" aria-expanded="true" title="Show or hide the topics">☰</button>
+    <img src="assets/unam-logo-vertical.png" alt="UNAM" class="logo">
+    <div class="brand">
+      <h1>Python Primer</h1>
+      <p>UNAM 2027 · Python for beginners, in your browser</p>
+    </div>
+    <nav class="links">
+      <a href="lite/lab/index.html" target="_blank" rel="noopener">JupyterLab ↗</a>
+      <a href="python-primer-notebooks.zip" download>Download all</a>
+      <a href="https://github.com/fmsabisai/python-primer-unam" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="topics" id="topics" aria-label="Topics">
+      <div class="topics-head">
+        <span>Topics</span>
+        <span class="progress" id="progress"></span>
+      </div>
+      <ol id="topic-list"></ol>
+      <div class="topics-foot">
+        <a href="#my-workspace" class="workspace" data-file="my-workspace.ipynb">✎ My workspace <small>your own exercises</small></a>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <section class="welcome" id="welcome">
+        <h2>Learn Python by running it</h2>
+        <p class="lead">Twelve chapters, each a Jupyter notebook: notes to read, examples to run,
+          exercises that check themselves, and space for exercises of your own.
+          Python runs <strong>inside your browser</strong>: nothing to install, and nothing is sent to a server.</p>
+        <ol class="steps">
+          <li><strong>Pick a topic</strong> on the left. Its notebook opens here.</li>
+          <li><strong>Run a cell</strong>: click it and press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
+            The first run takes a few seconds while Python loads.</li>
+          <li><strong>Do the exercises</strong> at the end of each chapter. The cell under each one checks your program.</li>
+          <li><strong>Make your own</strong> in the <em>Your own exercises</em> section, or in <em>My workspace</em>.</li>
+        </ol>
+        <p><button class="primary" data-open="00">Start with chapter 0 →</button></p>
+        <p class="small">Your changes are saved in this browser. <strong>Reset</strong> brings back a chapter's original
+          notebook, and <strong>Download</strong> keeps a copy. The course follows the same chapters as the
+          <a href="https://fmsabisai.github.io/c-primer-playground/" target="_blank" rel="noopener">C Primer</a>.</p>
+      </section>
+
+      <section class="viewer" id="viewer" hidden>
+        <div class="toolbar">
+          <div class="title"><span class="num" id="cur-num"></span><span id="cur-title"></span></div>
+          <div class="actions">
+            <button class="plain" id="btn-prev" title="Previous topic">←</button>
+            <button class="plain" id="btn-next" title="Next topic">→</button>
+            <a class="plain" id="btn-download" download title="Download the original notebook (.ipynb)">Download</a>
+            <a class="plain" id="btn-lab" target="_blank" rel="noopener" title="Open this notebook in the full JupyterLab">JupyterLab ↗</a>
+            <button class="plain danger" id="btn-reset" title="Throw away your changes to this notebook">Reset</button>
+          </div>
+        </div>
+        <div class="confirm" id="confirm" hidden>
+          <span>Throw away <strong>all your changes</strong> to this notebook and bring back the original?</span>
+          <button class="primary" id="confirm-yes">Yes, reset it</button>
+          <button class="plain" id="confirm-no">Cancel</button>
+        </div>
+        <iframe id="frame" title="Notebook" allow="clipboard-read; clipboard-write"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

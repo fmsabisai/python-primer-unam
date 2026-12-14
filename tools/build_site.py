@@ -48,6 +48,7 @@ def main() -> int:
                     "--contents", str(ROOT / "content"),
                     "--output-dir", str(DIST / "lite")], check=True, cwd=ROOT)
     shutil.copytree(ROOT / "site", DIST, dirs_exist_ok=True)
+    shutil.copytree(ROOT / "pdf", DIST / "pdf", dirs_exist_ok=True)   # made by tools/build_pdfs.py
     (DIST / "topics.json").write_text(json.dumps(topics(), indent=1), encoding="utf-8")
     with zipfile.ZipFile(DIST / "python-primer-notebooks.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for nb in sorted((ROOT / "content").glob("*.ipynb")):

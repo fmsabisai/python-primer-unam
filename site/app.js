@@ -77,6 +77,8 @@ function open(t) {
   $('viewer').hidden = false;
   $('cur-num').textContent = t.number === '' ? '' : `Chapter ${Number(t.number)}`;
   $('cur-title').textContent = t.title;
+  $('btn-pdf').hidden = t.number === '';
+  $('btn-pdf').href = `pdf/chapters/${t.id}.pdf`;
   $('btn-download').href = `lite/files/${t.file}`;
   $('btn-download').setAttribute('download', t.file);
   $('btn-lab').href = `lite/lab/index.html?path=${encodeURIComponent(t.file)}`;

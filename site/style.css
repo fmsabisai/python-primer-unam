@@ -61,6 +61,7 @@ button.primary, button.plain, a.plain { border: 1px solid transparent; border-ra
 .primary:hover { background: var(--red-dark); }
 .plain { background: #fff; border-color: #c9c9cd !important; color: var(--ink); }
 .plain:hover { background: var(--panel); }
+a.plain[hidden] { display: none; }
 .plain:disabled { opacity: .4; cursor: default; }
 .danger { color: var(--red-dark); }
 
